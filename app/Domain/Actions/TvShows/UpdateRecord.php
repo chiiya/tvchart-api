@@ -56,8 +56,11 @@ readonly class UpdateRecord
      */
     private function getCustomAttributes(TvShowDetails $data, array $trakt): array
     {
+        $runtime = $data->episode_run_time[0] ?? $trakt['runtime'] ?? null;
+
         return [
-            'runtime' => $data->episode_run_time[0] ?? $trakt['runtime'] ?? null,
+            // TMDB is user-edited: vandalised runtimes would overflow the integer column.
+            'runtime' => $runtime > 0 && $runtime <= 1_440 ? $runtime : null,
             'backdrop' => $data->backdrop_path,
             'poster' => $data->poster_path,
             'production_status' => ProductionStatus::fromResponse($data->status),

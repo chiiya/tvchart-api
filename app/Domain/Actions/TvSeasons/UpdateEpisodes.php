@@ -30,7 +30,8 @@ readonly class UpdateEpisodes
                 'number' => $attributes->episode_number,
                 'first_air_date' => $attributes->air_date,
                 'overview' => $attributes->overview,
-                'runtime' => $attributes->runtime,
+                // TMDB is user-edited: vandalised runtimes would overflow the integer column.
+                'runtime' => $attributes->runtime > 0 && $attributes->runtime <= 1_440 ? $attributes->runtime : null,
                 'still' => $attributes->still_path,
             ])->save();
         }
@@ -47,7 +48,8 @@ readonly class UpdateEpisodes
             return $episode;
         }
 
-        return new TvEpisode([
+        // TMDB can move an episode to another season, so look beyond this one before creating it.
+        return TvEpisode::query()->findOrNew($id)->fill([
             'tmdb_id' => $id,
             'tv_season_id' => $data->season->tmdb_id,
         ]);
