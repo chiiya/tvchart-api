@@ -24,7 +24,7 @@ class ConfigurationService
     public function updateCountries(): void
     {
         $countries = $this->configuration->getCountries();
-        Country::query()->upsert(collect($countries)->map(fn (TmdbCountry $country) => [
+        Country::query()->upsert(collect($countries)->map(fn (TmdbCountry $country): array => [
             'country_code' => $country->country,
             'name' => $country->english_name,
             'native_name' => $country->native_name,
@@ -37,7 +37,7 @@ class ConfigurationService
     public function updateLanguages(): void
     {
         $languages = $this->configuration->getLanguages();
-        Language::query()->upsert(collect($languages)->map(fn (TmdbLanguage $language) => [
+        Language::query()->upsert(collect($languages)->map(fn (TmdbLanguage $language): array => [
             'language_code' => $language->language,
             'name' => $language->english_name,
         ])->all(), ['language_code'], ['name']);
@@ -49,7 +49,7 @@ class ConfigurationService
     public function updateWatchProviders(): void
     {
         $providers = $this->providers->getTvProviders();
-        WatchProvider::query()->upsert(collect($providers)->map(fn (TmdbWatchProvider $provider) => [
+        WatchProvider::query()->upsert(collect($providers)->map(fn (TmdbWatchProvider $provider): array => [
             'tmdb_id' => $provider->provider_id,
             'name' => $provider->provider_name,
             'logo' => $provider->logo_path,

@@ -44,10 +44,10 @@ readonly class UpdateRelations
         $countries = $this->cache->getCountryCodes();
 
         return collect($lists)
-            ->filter(fn (WatchProviderList $list) => isset($countries[$list->country]))
+            ->filter(fn (WatchProviderList $list): bool => isset($countries[$list->country]))
             ->map(
                 fn (WatchProviderList $list) => $this->getProviderIds($list)
-                    ->map(fn (int $id) => [
+                    ->map(fn (int $id): array => [
                         'watch_provider_id' => $id,
                         'region' => $list->country,
                     ])

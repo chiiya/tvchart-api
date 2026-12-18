@@ -12,7 +12,7 @@ use App\Domain\Models\WatchProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class ForeignShowTest extends TestCase
+final class ForeignShowTest extends TestCase
 {
     use RefreshDatabase;
     private ForeignShow $heuristic;

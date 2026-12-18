@@ -15,22 +15,22 @@ use Illuminate\Support\Carbon;
 /**
  * App\Domain\Models\TvSeason.
  *
- * @property int $tmdb_id
- * @property int $tv_show_id
- * @property int $number
+ * @property array<array-key, mixed>|null $locked_fields
+ * @property Collection<int, TvEpisode> $episodes
+ * @property Carbon|null $created_at
+ * @property int|null $episodes_count
+ * @property CarbonImmutable|null $first_air_date
  * @property string|null $name
+ * @property int $number
  * @property string|null $overview
  * @property string|null $poster
- * @property CarbonImmutable|null $first_air_date
  * @property int|null $release_year
- * @property string $trakt_score
- * @property int|null $tvdb_id
- * @property array<array-key, mixed>|null $locked_fields
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property Collection<int, TvEpisode> $episodes
- * @property int|null $episodes_count
  * @property TvShow $show
+ * @property int $tmdb_id
+ * @property string $trakt_score
+ * @property int $tv_show_id
+ * @property int|null $tvdb_id
+ * @property Carbon|null $updated_at
  *
  * @method static Builder<static>|TvSeason newModelQuery()
  * @method static Builder<static>|TvSeason newQuery()

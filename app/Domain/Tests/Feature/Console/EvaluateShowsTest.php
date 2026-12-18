@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
-class EvaluateShowsTest extends TestCase
+final class EvaluateShowsTest extends TestCase
 {
     use RefreshDatabase;
 

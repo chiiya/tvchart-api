@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
-class SendReviewDigestTest extends TestCase
+final class SendReviewDigestTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -29,10 +29,13 @@ class SendReviewDigestTest extends TestCase
         $exitCode = Artisan::call('tvchart:digest');
 
         $this->assertSame(0, $exitCode);
-        Mail::assertQueued(WeeklyReviewDigest::class, fn (WeeklyReviewDigest $mail) => $mail->hasTo('admin@example.com')
+        Mail::assertQueued(
+            WeeklyReviewDigest::class,
+            fn (WeeklyReviewDigest $mail): bool => $mail->hasTo('admin@example.com')
                 && $mail->pendingCount === 2
                 && $mail->importedLastWeek === 2
-                && $mail->shows->pluck('tmdb_id')->all() === [$upcoming->tmdb_id, $aired->tmdb_id]);
+                && $mail->shows->pluck('tmdb_id')->all() === [$upcoming->tmdb_id, $aired->tmdb_id],
+        );
     }
 
     public function test_renders_digest_view(): void

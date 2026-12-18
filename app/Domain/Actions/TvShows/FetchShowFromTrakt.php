@@ -56,7 +56,7 @@ readonly class FetchShowFromTrakt
 
         $mappings = config('tv-chart.genres.trakt');
         $genres = array_intersect(array_keys($mappings), $show['genres']);
-        $data->genres = array_merge($data->genres, array_map(fn (string $genre) => $mappings[$genre], $genres));
+        $data->genres = array_merge($data->genres, array_map(fn (string $genre): mixed => $mappings[$genre], $genres));
 
         return $next($data);
     }

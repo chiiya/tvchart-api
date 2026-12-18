@@ -28,7 +28,7 @@ class ImportInitialData extends TimedCommand
     public function handle(TmdbClient $client): int
     {
         /** @var CarbonImmutable $start */
-        $start = CarbonImmutable::create(2022, 7);
+        $start = CarbonImmutable::create(2_022, 7);
         $client->updateShowsSince($start);
 
         $this->comment('All jobs have been dispatched. Make sure your queue worker is running.');

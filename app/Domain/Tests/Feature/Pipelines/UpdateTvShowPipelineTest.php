@@ -12,7 +12,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
-class UpdateTvShowPipelineTest extends TestCase
+final class UpdateTvShowPipelineTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -20,10 +20,10 @@ class UpdateTvShowPipelineTest extends TestCase
     {
         $this->fakeSources();
 
-        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1399, show: new TvShow));
+        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1_399, show: new TvShow));
 
-        Http::assertNotSent(fn ($request) => str_contains($request->url(), 'api.trakt.tv'));
-        $this->assertSame('Game of Thrones', TvShow::query()->where('tmdb_id', '=', 1399)->firstOrFail()->name);
+        Http::assertNotSent(fn ($request): bool => str_contains($request->url(), 'api.trakt.tv'));
+        $this->assertSame('Game of Thrones', TvShow::query()->where('tmdb_id', '=', 1_399)->firstOrFail()->name);
     }
 
     public function test_persists_tmdb_data_when_trakt_is_unavailable(): void
@@ -31,12 +31,12 @@ class UpdateTvShowPipelineTest extends TestCase
         config()->set('tv-chart.trakt.enabled', true);
         $this->fakeSources(traktStatus: 500);
 
-        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1399, show: new TvShow));
+        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1_399, show: new TvShow));
 
-        $show = TvShow::query()->where('tmdb_id', '=', 1399)->firstOrFail();
+        $show = TvShow::query()->where('tmdb_id', '=', 1_399)->firstOrFail();
         $this->assertSame('Game of Thrones', $show->name);
         $this->assertDatabaseHas('tv_show_watch_provider', [
-            'tv_show_id' => 1399,
+            'tv_show_id' => 1_399,
             'watch_provider_id' => 384,
             'region' => 'US',
         ]);
@@ -46,12 +46,12 @@ class UpdateTvShowPipelineTest extends TestCase
     {
         $this->fakeSources(omdbStatus: 500);
 
-        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1399, show: new TvShow));
+        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1_399, show: new TvShow));
 
-        $show = TvShow::query()->where('tmdb_id', '=', 1399)->firstOrFail();
+        $show = TvShow::query()->where('tmdb_id', '=', 1_399)->firstOrFail();
         $this->assertSame('Game of Thrones', $show->name);
         $this->assertDatabaseHas('tv_show_watch_provider', [
-            'tv_show_id' => 1399,
+            'tv_show_id' => 1_399,
             'watch_provider_id' => 384,
             'region' => 'US',
         ]);
@@ -61,19 +61,19 @@ class UpdateTvShowPipelineTest extends TestCase
     {
         $this->fakeSources(traktStatus: 500);
         $stale = WatchProvider::factory()->create(['tmdb_id' => 8]);
-        $show = TvShow::factory()->create(['tmdb_id' => 1399]);
+        $show = TvShow::factory()->create(['tmdb_id' => 1_399]);
         $show->watchProviders()->attach([
             ['watch_provider_id' => $stale->tmdb_id, 'region' => 'US'],
         ]);
 
-        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1399, show: new TvShow));
+        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1_399, show: new TvShow));
 
         $this->assertDatabaseMissing('tv_show_watch_provider', [
-            'tv_show_id' => 1399,
+            'tv_show_id' => 1_399,
             'watch_provider_id' => 8,
         ]);
         $this->assertDatabaseHas('tv_show_watch_provider', [
-            'tv_show_id' => 1399,
+            'tv_show_id' => 1_399,
             'watch_provider_id' => 384,
         ]);
     }
@@ -86,9 +86,9 @@ class UpdateTvShowPipelineTest extends TestCase
 
         Http::fake([
             'api.themoviedb.org/3/tv/1399*' => Http::response([
-                'id' => 1399,
+                'id' => 1_399,
                 'status' => 'Ended',
-                'vote_count' => 12000,
+                'vote_count' => 12_000,
                 'name' => 'Game of Thrones',
                 'original_name' => 'Game of Thrones',
                 'origin_country' => ['US'],

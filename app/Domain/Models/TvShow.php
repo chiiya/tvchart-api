@@ -19,45 +19,45 @@ use Illuminate\Support\Carbon;
 /**
  * App\Domain\Models\TvShow.
  *
- * @property int $tmdb_id
- * @property string $original_name
- * @property string|null $name
- * @property int|null $runtime
+ * @property Collection<int, Company> $companies
+ * @property Collection<int, Country> $countries
+ * @property Collection<int, Genre> $genres
+ * @property Collection<int, Language> $languages
+ * @property Collection<int, Network> $networks
+ * @property Collection<int, TvSeason> $seasons
+ * @property Collection<int, WatchProvider> $watchProviders
  * @property string|null $backdrop
- * @property string|null $poster
- * @property CarbonImmutable|null $first_air_date
- * @property int|null $release_year
- * @property string|null $summary
- * @property string|null $overview
- * @property string|null $production_status
- * @property string|null $type
- * @property string|null $primary_language
+ * @property BlacklistReason|null $blacklist_reason
+ * @property int|null $companies_count
  * @property string|null $content_rating
+ * @property int|null $countries_count
+ * @property Carbon|null $created_at
+ * @property CarbonImmutable|null $first_air_date
+ * @property bool $flagged_for_review
+ * @property int|null $genres_count
+ * @property string|null $imdb_id
  * @property float $imdb_score
  * @property int $imdb_votes
- * @property int $trakt_members
- * @property string|null $imdb_id
- * @property int|null $tvdb_id
- * @property CarbonImmutable|null $trakt_synced_at
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property Status $status
- * @property bool $flagged_for_review
- * @property CarbonImmutable|null $status_updated_at
- * @property BlacklistReason|null $blacklist_reason
- * @property Collection<int, Company> $companies
- * @property int|null $companies_count
- * @property Collection<int, Country> $countries
- * @property int|null $countries_count
- * @property Collection<int, Genre> $genres
- * @property int|null $genres_count
- * @property Collection<int, Language> $languages
  * @property int|null $languages_count
- * @property Collection<int, Network> $networks
+ * @property string|null $name
  * @property int|null $networks_count
- * @property Collection<int, TvSeason> $seasons
+ * @property string $original_name
+ * @property string|null $overview
+ * @property string|null $poster
+ * @property string|null $primary_language
+ * @property string|null $production_status
+ * @property int|null $release_year
+ * @property int|null $runtime
  * @property int|null $seasons_count
- * @property Collection<int, WatchProvider> $watchProviders
+ * @property Status $status
+ * @property CarbonImmutable|null $status_updated_at
+ * @property string|null $summary
+ * @property int $tmdb_id
+ * @property int $trakt_members
+ * @property CarbonImmutable|null $trakt_synced_at
+ * @property int|null $tvdb_id
+ * @property string|null $type
+ * @property Carbon|null $updated_at
  * @property int|null $watch_providers_count
  *
  * @method static Builder<static>|TvShow newModelQuery()
@@ -196,9 +196,9 @@ class TvShow extends Model
      * that a returning show is judged by its nearest relevant season rather
      * than a far-off announced one.
      *
-     * @param Builder<TvShow> $query
+     * @param Builder<self> $query
      *
-     * @return Builder<TvShow>
+     * @return Builder<self>
      */
     public function scopePendingReview(Builder $query): Builder
     {

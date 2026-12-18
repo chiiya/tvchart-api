@@ -11,19 +11,19 @@ use Illuminate\Support\Carbon;
 /**
  * App\Domain\Models\TvEpisode.
  *
- * @property int $tmdb_id
- * @property int $number
- * @property string|null $name
- * @property CarbonImmutable|null $first_air_date
- * @property string|null $overview
- * @property int|null $runtime
- * @property string|null $still
- * @property int $tv_season_id
- * @property int|null $tvdb_id
  * @property array<array-key, mixed>|null $locked_fields
  * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $first_air_date
+ * @property string|null $name
+ * @property int $number
+ * @property string|null $overview
+ * @property int|null $runtime
  * @property TvSeason $show
+ * @property string|null $still
+ * @property int $tmdb_id
+ * @property int $tv_season_id
+ * @property int|null $tvdb_id
+ * @property Carbon|null $updated_at
  *
  * @method static Builder<static>|TvEpisode newModelQuery()
  * @method static Builder<static>|TvEpisode newQuery()

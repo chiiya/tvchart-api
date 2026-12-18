@@ -99,23 +99,25 @@ class ShowTvShow extends ViewRecord
                 Action::make('blacklistUnavailable')
                     ->label(BlacklistReason::UNAVAILABLE->present())
                     ->keyBindings(['b'])
-                    ->action(fn () => $this->blacklist(BlacklistReason::UNAVAILABLE)),
+                    ->action(fn (): Redirector|RedirectResponse|null => $this->blacklist(BlacklistReason::UNAVAILABLE)),
                 Action::make('blacklistInappropriate')
                     ->label(BlacklistReason::INAPPROPRIATE->present())
-                    ->action(fn () => $this->blacklist(BlacklistReason::INAPPROPRIATE)),
+                    ->action(
+                        fn (): Redirector|RedirectResponse|null => $this->blacklist(BlacklistReason::INAPPROPRIATE),
+                    ),
                 Action::make('blacklistGenre')
                     ->label(BlacklistReason::GENRE->present())
-                    ->action(fn () => $this->blacklist(BlacklistReason::GENRE)),
+                    ->action(fn (): Redirector|RedirectResponse|null => $this->blacklist(BlacklistReason::GENRE)),
                 Action::make('blacklistNetwork')
                     ->label(BlacklistReason::NETWORK->present())
-                    ->action(fn () => $this->blacklist(BlacklistReason::NETWORK)),
+                    ->action(fn (): Redirector|RedirectResponse|null => $this->blacklist(BlacklistReason::NETWORK)),
             ])
                 ->icon('heroicon-m-x-circle')
                 ->label(__('Blacklist'))
                 ->color('danger')
                 ->button()
                 ->visible(
-                    fn () => ! $this->record->flagged_for_review && $this->record->status !== Status::BLACKLISTED_FINAL,
+                    fn (): bool => ! $this->record->flagged_for_review && $this->record->status !== Status::BLACKLISTED_FINAL,
                 ),
             Action::make('blacklistFinal')
                 ->action('blacklistFinal')

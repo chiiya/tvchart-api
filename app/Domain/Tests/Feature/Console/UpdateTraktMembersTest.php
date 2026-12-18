@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
 use Tests\TestCase;
 
-class UpdateTraktMembersTest extends TestCase
+final class UpdateTraktMembersTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -18,7 +18,7 @@ class UpdateTraktMembersTest extends TestCase
     {
         Http::fake([
             'api.trakt.tv/shows/tt0000001/stats' => Http::response([
-                'collectors' => 1234,
+                'collectors' => 1_234,
             ]),
         ]);
         $show = TvShow::factory()->create([
@@ -35,7 +35,7 @@ class UpdateTraktMembersTest extends TestCase
         $exitCode = Artisan::call('tvchart:update:trakt');
 
         $this->assertSame(0, $exitCode);
-        $this->assertSame(1234, $show->refresh()->trakt_members);
+        $this->assertSame(1_234, $show->refresh()->trakt_members);
         $this->assertNotNull($show->trakt_synced_at);
         $this->assertNull($finallyBlacklisted->refresh()->trakt_synced_at);
         $this->assertNull($withoutImdbId->refresh()->trakt_synced_at);

@@ -18,7 +18,7 @@ class PopularShow implements HeuristicInterface
      */
     public function apply(TvShow $show): ?Status
     {
-        if ($show->imdb_votes < 10000) {
+        if ($show->imdb_votes < 10_000) {
             return null;
         }
 
@@ -26,7 +26,7 @@ class PopularShow implements HeuristicInterface
             return null;
         }
 
-        if (! $show->networks->some(fn (Network $network) => $network->isWhitelisted())) {
+        if (! $show->networks->some(fn (Network $network): bool => $network->isWhitelisted())) {
             return null;
         }
 

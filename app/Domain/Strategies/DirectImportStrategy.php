@@ -55,7 +55,7 @@ class DirectImportStrategy implements ImportStrategy
     protected function upsertItems(Model $model, array $items): void
     {
         $model->newQuery()->upsert(
-            array_map(fn (array $item) => [
+            array_map(fn (array $item): array => [
                 $model->getKeyName() => $item['id'],
                 'name' => $item['name'],
             ], $items),

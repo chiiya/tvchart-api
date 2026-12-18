@@ -13,7 +13,7 @@ use App\V1\Http\Controllers\StatsController;
 | routes are loaded by the RouteServiceProvider within a group which
 | is assigned the "api" middleware group. Enjoy building your API!
 |
-*/
+ */
 
 Route::get('/shows/{year}/{month}', [SeasonController::class, 'index'])
     ->where('year', '20[2-3]\d')
