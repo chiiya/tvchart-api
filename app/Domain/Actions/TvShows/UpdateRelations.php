@@ -3,7 +3,11 @@
 namespace App\Domain\Actions\TvShows;
 
 use App\Domain\DTOs\UpdateTvShowData;
+use App\Domain\Models\Company;
+use App\Domain\Models\Network;
 use App\Domain\Services\CachingService;
+use Chiiya\Tmdb\Entities\Companies\Company as TmdbCompany;
+use Chiiya\Tmdb\Entities\Networks\Network as TmdbNetwork;
 use Chiiya\Tmdb\Entities\Television\TvShowDetails;
 use Chiiya\Tmdb\Entities\WatchProviders\WatchProviderList;
 use Closure;
@@ -23,6 +27,24 @@ readonly class UpdateRelations
         if (! $data->tmdb instanceof TvShowDetails) {
             return $next($data);
         }
+
+        // The daily TMDB exports lag behind, so shows can reference companies and networks we don't have yet.
+        Network::query()->upsert(
+            array_map(fn (TmdbNetwork $network): array => [
+                'tmdb_id' => $network->id,
+                'name' => $network->name,
+            ], $data->tmdb->networks),
+            ['tmdb_id'],
+            ['name'],
+        );
+        Company::query()->upsert(
+            array_map(fn (TmdbCompany $company): array => [
+                'tmdb_id' => $company->id,
+                'name' => $company->name,
+            ], $data->tmdb->production_companies),
+            ['tmdb_id'],
+            ['name'],
+        );
 
         $genres = array_intersect_key($this->cache->getGenres(), array_flip($data->genres));
         $data->show->genres()->sync($genres);
