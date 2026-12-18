@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * App\Domain\Models\Company.
  *
- * @property int $tmdb_id
  * @property string $name
+ * @property int $tmdb_id
  *
  * @method static Builder<static>|Company newModelQuery()
  * @method static Builder<static>|Company newQuery()

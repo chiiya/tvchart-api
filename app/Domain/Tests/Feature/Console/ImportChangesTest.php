@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
-class ImportChangesTest extends TestCase
+final class ImportChangesTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -130,9 +130,9 @@ class ImportChangesTest extends TestCase
                 'total_pages' => 1,
                 'total_results' => 3,
                 'results' => [
-                    ['id' => 1399, 'adult' => false],
-                    ['id' => 1400, 'adult' => true],
-                    ['id' => 1401, 'adult' => false],
+                    ['id' => 1_399, 'adult' => false],
+                    ['id' => 1_400, 'adult' => true],
+                    ['id' => 1_401, 'adult' => false],
                 ],
             ]),
         ]);

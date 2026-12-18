@@ -6,7 +6,6 @@ use App\Domain\Enumerators\Status;
 use App\Domain\Heuristics\BlacklistedGenre;
 use App\Domain\Heuristics\BlacklistedNetwork;
 use App\Domain\Heuristics\ForeignShow;
-use App\Domain\Heuristics\HeuristicInterface;
 use App\Domain\Heuristics\OldTvShow;
 use App\Domain\Heuristics\PopularShow;
 use App\Domain\Heuristics\StaleShow;
@@ -14,7 +13,6 @@ use App\Domain\Models\TvShow;
 
 readonly class EvaluateHeuristics
 {
-    /** @var list<class-string<HeuristicInterface>> */
     private const array HEURISTICS = [
         BlacklistedGenre::class,
         BlacklistedNetwork::class,

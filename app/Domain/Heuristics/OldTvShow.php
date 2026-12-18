@@ -27,7 +27,7 @@ class OldTvShow implements HeuristicInterface
             ->orderByDesc('first_air_date')
             ->first();
 
-        $start = CarbonImmutable::createFromDate(2010);
+        $start = CarbonImmutable::createFromDate(2_010);
 
         // No air date, or airing after the supported start date
         if (! $show->first_air_date instanceof CarbonImmutable

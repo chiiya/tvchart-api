@@ -7,7 +7,7 @@ use App\Domain\Models\TvShow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class PendingReviewScopeTest extends TestCase
+final class PendingReviewScopeTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -27,7 +27,7 @@ class PendingReviewScopeTest extends TestCase
         TvShow::factory()->pendingReview()->withSeason(now())->create(['poster' => null]);
         TvShow::factory()->pendingReview()->withSeason(now())->create(['overview' => null]);
         TvShow::factory()->pendingReview()->create(); // no qualifying season
-        TvShow::factory()->pendingReview()->withSeason(now()->setDate(2021, 6, 1))->create(); // before archive start
+        TvShow::factory()->pendingReview()->withSeason(now()->setDate(2_021, 6, 1))->create(); // before archive start
         TvShow::factory()->pendingReview()->withSeason(now()->addMonths(6))->create(); // beyond review horizon
 
         $ids = TvShow::query()->pendingReview()->pluck('tmdb_id')->all();

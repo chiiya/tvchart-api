@@ -44,7 +44,7 @@ class TvShowFactory extends Factory
      */
     public function foreign(): self
     {
-        return $this->state(fn () => [
+        return $this->state(fn (): array => [
             'primary_language' => 'de',
         ]);
     }
@@ -54,7 +54,7 @@ class TvShowFactory extends Factory
      */
     public function stale(): self
     {
-        return $this->state(fn () => [
+        return $this->state(fn (): array => [
             'first_air_date' => now()->subMonths(18),
             'imdb_votes' => 50,
             'trakt_members' => 50,
@@ -66,7 +66,7 @@ class TvShowFactory extends Factory
      */
     public function pendingReview(): self
     {
-        return $this->state(fn () => [
+        return $this->state(fn (): array => [
             'status' => Status::UNREVIEWED,
             'flagged_for_review' => false,
             'first_air_date' => now()->addWeeks(2),
@@ -82,7 +82,7 @@ class TvShowFactory extends Factory
      */
     public function popular(): self
     {
-        return $this->state(fn () => [
+        return $this->state(fn (): array => [
             'imdb_votes' => 50_000,
             'trakt_members' => 50_000,
         ]);

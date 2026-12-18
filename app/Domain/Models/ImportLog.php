@@ -12,12 +12,12 @@ use Illuminate\Support\Carbon;
 /**
  * App\Domain\Models\ImportLog.
  *
- * @property int $id
- * @property string|null $filename
- * @property ImportStatus $status
- * @property ImportResult|null $result
- * @property ImportType $import_type
  * @property Carbon|null $created_at
+ * @property string|null $filename
+ * @property int $id
+ * @property ImportType $import_type
+ * @property ImportResult|null $result
+ * @property ImportStatus $status
  * @property Carbon|null $updated_at
  *
  * @method static Builder<static>|ImportLog newModelQuery()

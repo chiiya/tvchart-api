@@ -229,8 +229,8 @@ return [
     */
     'stale' => [
         'aired_before_months' => 12,
-        'max_imdb_votes' => 1000,
-        'max_trakt_members' => 1000,
+        'max_imdb_votes' => 1_000,
+        'max_trakt_members' => 1_000,
     ],
 
     /*

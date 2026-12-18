@@ -9,7 +9,7 @@ use App\Domain\Models\TvShow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class PopularShowTest extends TestCase
+final class PopularShowTest extends TestCase
 {
     use RefreshDatabase;
     private PopularShow $heuristic;

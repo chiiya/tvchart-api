@@ -11,7 +11,7 @@ use App\Domain\Models\TvShow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class UpdateStatusTest extends TestCase
+final class UpdateStatusTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -103,7 +103,7 @@ class UpdateStatusTest extends TestCase
     {
         resolve(UpdateStatus::class)->handle(
             new UpdateTvShowData(id: $show->tmdb_id, show: $show),
-            fn (UpdateTvShowData $data) => $data,
+            fn (UpdateTvShowData $data): UpdateTvShowData => $data,
         );
     }
 }

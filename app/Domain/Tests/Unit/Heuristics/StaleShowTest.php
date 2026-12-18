@@ -9,7 +9,7 @@ use App\Domain\Models\TvShow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class StaleShowTest extends TestCase
+final class StaleShowTest extends TestCase
 {
     use RefreshDatabase;
     private StaleShow $heuristic;
@@ -43,7 +43,7 @@ class StaleShowTest extends TestCase
     {
         $show = TvShow::factory()->create([
             'first_air_date' => now()->subMonths(18),
-            'imdb_votes' => 1000,
+            'imdb_votes' => 1_000,
             'trakt_members' => 0,
         ]);
 
@@ -55,7 +55,7 @@ class StaleShowTest extends TestCase
         $show = TvShow::factory()->create([
             'first_air_date' => now()->subMonths(18),
             'imdb_votes' => 0,
-            'trakt_members' => 1000,
+            'trakt_members' => 1_000,
         ]);
 
         $this->assertNull($this->heuristic->apply($show));

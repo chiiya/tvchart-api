@@ -33,8 +33,8 @@ class FlagShowsForReview extends Command
             ->where('flagged_for_review', '=', false)
             ->where(
                 fn (Builder $builder) => $builder
-                    ->where('trakt_members', '>', 5000)
-                    ->orWhere('imdb_votes', '>', 5000),
+                    ->where('trakt_members', '>', 5_000)
+                    ->orWhere('imdb_votes', '>', 5_000),
             )
             ->update(['flagged_for_review' => true]);
 

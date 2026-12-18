@@ -25,7 +25,7 @@ readonly class ImdbClient
         $count = 0;
 
         while ($line = gzgets($pointer)) {
-            $data = str_getcsv($line, "\t");
+            $data = str_getcsv($line, "\t", escape: '\\');
             $shows[] = [
                 'imdb_id' => $data[0],
                 'rating' => (float) $data[1],
@@ -33,7 +33,7 @@ readonly class ImdbClient
             ];
             ++$count;
 
-            if ($count === 1000) {
+            if ($count === 1_000) {
                 DB::table('tmp')->insert($shows);
                 $count = 0;
                 $shows = [];

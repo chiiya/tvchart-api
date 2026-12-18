@@ -52,8 +52,8 @@ class TvShowResource extends Resource
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
-                    ->formatStateUsing(static fn (Status $state) => $state->present())
-                    ->color(fn (Status $state) => match ($state) {
+                    ->formatStateUsing(static fn (Status $state): string => $state->present())
+                    ->color(fn (Status $state): string => match ($state) {
                         Status::WHITELISTED => 'success',
                         Status::BLACKLISTED, Status::BLACKLISTED_FINAL => 'danger',
                         Status::UNDECIDED => 'warning',
@@ -93,7 +93,7 @@ class TvShowResource extends Resource
                                 Select::make('year')
                                     ->label(__('Year'))
                                     ->options(
-                                        collect(range(now()->year, 2020))
+                                        collect(range(now()->year, 2_020))
                                             ->mapWithKeys(fn (int $year): array => [$year => (string) $year])
                                             ->all(),
                                     )
@@ -148,15 +148,15 @@ class TvShowResource extends Resource
                                 ->weight(FontWeight::Bold)
                                 ->color('primary')
                                 ->getStateUsing(
-                                    fn (TvShow $record) => new HtmlString(
+                                    fn (TvShow $record): HtmlString => new HtmlString(
                                         $record->name.($record->original_name !== '' && $record->original_name !== '0' && $record->original_name !== $record->name ? ' (<em>'.$record->original_name.'</em>)' : ''),
                                     ),
                                 ),
                             TextEntry::make('status')
                                 ->label(__('Status'))
                                 ->badge()
-                                ->formatStateUsing(fn (Status $state) => $state->present())
-                                ->color(fn (Status $state) => match ($state) {
+                                ->formatStateUsing(fn (Status $state): string => $state->present())
+                                ->color(fn (Status $state): string => match ($state) {
                                     Status::WHITELISTED => 'success',
                                     Status::BLACKLISTED, Status::BLACKLISTED_FINAL => 'danger',
                                     Status::UNDECIDED => 'warning',
@@ -164,40 +164,40 @@ class TvShowResource extends Resource
                                 }),
                             TextEntry::make('first_air_date')
                                 ->label(__('First Aired'))
-                                ->formatStateUsing(fn (?CarbonImmutable $state) => $state?->format('Y-m-d'))
+                                ->formatStateUsing(fn (?CarbonImmutable $state): ?string => $state?->format('Y-m-d'))
                                 ->color(
-                                    fn (?CarbonImmutable $state) => $state?->gte(
+                                    fn (?CarbonImmutable $state): ?string => $state?->gte(
                                         now()->subMonths(2)->startOfMonth(),
                                     ) ? 'warning' : null,
                                 )
                                 ->weight(
-                                    fn (?CarbonImmutable $state) => $state?->gte(
+                                    fn (?CarbonImmutable $state): ?FontWeight => $state?->gte(
                                         now()->subMonths(2)->startOfMonth(),
                                     ) ? FontWeight::Bold : null,
                                 )
                                 ->icon(
-                                    fn (?CarbonImmutable $state) => $state?->gte(
+                                    fn (?CarbonImmutable $state): ?string => $state?->gte(
                                         now()->subMonths(2)->startOfMonth(),
                                     ) ? 'heroicon-m-exclamation-triangle' : null,
                                 )
                                 ->iconColor('warning'),
                             TextEntry::make('blacklist_reason')
                                 ->label(__('Blacklist Reason'))
-                                ->formatStateUsing(fn (BlacklistReason $state) => $state->present()),
+                                ->formatStateUsing(fn (BlacklistReason $state): string => $state->present()),
                             TextEntry::make('type')->label(__('Type')),
                             TextEntry::make('languages')
                                 ->label(__('Languages'))
                                 ->badge()
                                 ->formatStateUsing(fn (Language $state) => $state->name)
                                 ->color(
-                                    fn (Language $state, TvShow $record) => $state->language_code === $record->primary_language ? 'primary' : 'gray',
+                                    fn (Language $state, TvShow $record): string => $state->language_code === $record->primary_language ? 'primary' : 'gray',
                                 ),
                             TextEntry::make('countries')
                                 ->label(__('Countries'))
                                 ->badge()
                                 ->formatStateUsing(fn (Country $state) => $state->name)
                                 ->color(
-                                    fn (Country $state, TvShow $record) => $state->isWhitelisted() ? 'success' : 'gray',
+                                    fn (Country $state, TvShow $record): string => $state->isWhitelisted() ? 'success' : 'gray',
                                 ),
                             TextEntry::make('genres.name')
                                 ->label(__('Genres'))
@@ -208,31 +208,35 @@ class TvShowResource extends Resource
                                 ->badge()
                                 ->formatStateUsing(fn (Network $state) => $state->name)
                                 ->color(
-                                    fn (Network $state, TvShow $record) => $state->isWhitelisted() ? 'success' : 'gray',
+                                    fn (Network $state, TvShow $record): string => $state->isWhitelisted() ? 'success' : 'gray',
                                 ),
                             TextEntry::make('trakt_members')
                                 ->label(__('Trakt'))
-                                ->weight(fn (int $state) => $state < 100 || $state >= 5000 ? FontWeight::Bold : null)
-                                ->color(fn (int $state) => match (true) {
-                                    $state > 5000 => 'success',
+                                ->weight(
+                                    fn (int $state): ?FontWeight => $state < 100 || $state >= 5_000 ? FontWeight::Bold : null,
+                                )
+                                ->color(fn (int $state): ?string => match (true) {
+                                    $state > 5_000 => 'success',
                                     $state < 100 => 'danger',
                                     default => null,
                                 }),
                             TextEntry::make('imdb_votes')
                                 ->label(__('IMDB'))
                                 ->formatStateUsing(
-                                    fn (TvShow $record) => $record->imdb_id ? number_format(
+                                    fn (TvShow $record): string => $record->imdb_id ? number_format(
                                         $record->imdb_score,
                                         2,
                                     ).' | '.$record->imdb_votes.'  votes' : '–',
                                 )
                                 ->url(
-                                    fn (TvShow $record) => $record->imdb_id ? 'https://www.imdb.com/title/'.$record->imdb_id.'/' : null,
+                                    fn (TvShow $record): ?string => $record->imdb_id ? 'https://www.imdb.com/title/'.$record->imdb_id.'/' : null,
                                     shouldOpenInNewTab: true,
                                 )
-                                ->weight(fn (int $state) => $state < 100 || $state >= 5000 ? FontWeight::Bold : null)
-                                ->color(fn (int $state) => match (true) {
-                                    $state > 5000 => 'success',
+                                ->weight(
+                                    fn (int $state): ?FontWeight => $state < 100 || $state >= 5_000 ? FontWeight::Bold : null,
+                                )
+                                ->color(fn (int $state): ?string => match (true) {
+                                    $state > 5_000 => 'success',
                                     $state < 100 => 'danger',
                                     default => null,
                                 }),
@@ -263,7 +267,7 @@ class TvShowResource extends Resource
                         )
                         ->formatStateUsing(fn (WatchProvider $state) => $state->name)
                         ->color(
-                            fn (WatchProvider $state, TvShow $record) => $state->isWhitelisted() ? 'success' : 'gray',
+                            fn (WatchProvider $state, TvShow $record): string => $state->isWhitelisted() ? 'success' : 'gray',
                         ),
                     TextEntry::make('de_watch_providers')
                         ->label(__('DE'))
@@ -273,19 +277,19 @@ class TvShowResource extends Resource
                         )
                         ->formatStateUsing(fn (WatchProvider $state) => $state->name)
                         ->color(
-                            fn (WatchProvider $state, TvShow $record) => $state->isWhitelisted() ? 'success' : 'gray',
+                            fn (WatchProvider $state, TvShow $record): string => $state->isWhitelisted() ? 'success' : 'gray',
                         ),
                 ]),
                 Section::make(__('Overview'))->schema([
                     TextEntry::make('tmdb_id')
                         ->label(__('ID'))
                         ->url(
-                            fn (TvShow $record) => 'https://www.themoviedb.org/tv/'.$record->tmdb_id,
+                            fn (TvShow $record): string => 'https://www.themoviedb.org/tv/'.$record->tmdb_id,
                             shouldOpenInNewTab: true,
                         ),
                     TextEntry::make('runtime')
                         ->label(__('Runtime'))
-                        ->formatStateUsing(fn (?int $state) => $state ? $state.' min.' : '–'),
+                        ->formatStateUsing(fn (?int $state): string => $state ? $state.' min.' : '–'),
                     TextEntry::make('content_rating')
                         ->label(__('Rating')),
                     TextEntry::make('production_status')

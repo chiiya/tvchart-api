@@ -11,7 +11,11 @@
     ],
     "sail": false,
     "skills": [
+        "infer-conventions",
         "laravel-best-practices",
-        "configuring-horizon"
+        "testing-best-practices",
+        "configuring-horizon",
+        "telescope-debugging",
+        "filament-development"
     ]
 }

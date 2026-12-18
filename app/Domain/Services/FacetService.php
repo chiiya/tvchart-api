@@ -19,7 +19,7 @@ readonly class FacetService
      */
     public function facets(): array
     {
-        return $this->cache->remember('facets', now()->addDay(), fn () => [
+        return $this->cache->remember('facets', now()->addDay(), fn (): array => [
             'genres' => $this->genres(),
             'networks' => $this->networks(),
         ]);

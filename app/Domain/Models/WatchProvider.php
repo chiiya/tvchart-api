@@ -11,11 +11,11 @@ use Illuminate\Support\Carbon;
 /**
  * App\Domain\Models\WatchProvider.
  *
- * @property int $tmdb_id
- * @property string $name
- * @property string $logo
- * @property int $priority
  * @property Carbon|null $created_at
+ * @property string $logo
+ * @property string $name
+ * @property int $priority
+ * @property int $tmdb_id
  * @property Carbon|null $updated_at
  *
  * @method static Builder<static>|WatchProvider newModelQuery()
@@ -50,6 +50,6 @@ class WatchProvider extends Model
     {
         $providers = config('tv-chart.whitelist.providers');
 
-        return (bool) (in_array($this->name, $providers, true));
+        return in_array($this->name, $providers, true);
     }
 }

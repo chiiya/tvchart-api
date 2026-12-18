@@ -10,8 +10,8 @@ use Illuminate\Support\Carbon;
  * App\Domain\Models\WatchProviderRegion.
  *
  * @property string $country
- * @property string $native_name
  * @property Carbon|null $created_at
+ * @property string $native_name
  * @property Carbon|null $updated_at
  *
  * @method static Builder<static>|WatchProviderRegion newModelQuery()

@@ -6,7 +6,7 @@ use App\Domain\Models\Genre;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class FacetsTest extends TestCase
+final class FacetsTest extends TestCase
 {
     use RefreshDatabase;
 

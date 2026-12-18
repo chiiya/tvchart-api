@@ -48,7 +48,7 @@ readonly class TvSeasonService
                 ->orderByDesc('tv_shows.imdb_score')
                 ->get();
 
-            return $shows->map(fn (TvSeason $season) => [
+            return $shows->map(fn (TvSeason $season): array => [
                 'tv_season_id' => $season->tmdb_id,
                 'tv_show_id' => $season->show->tmdb_id,
                 'name' => $season->show->name,
@@ -68,7 +68,11 @@ readonly class TvSeasonService
                 'networks' => $season->show->networks->pluck('name')->all(),
                 'countries' => $season->show->countries
                     ->pluck('country_code')
-                    ->map(fn (string $code) => $customCountries[$code] ?? $countries->getByAlpha2($code)?->getName())
+                    ->map(
+                        fn (string $code): mixed => $customCountries[$code] ?? $countries->getByAlpha2(
+                            $code,
+                        )?->getName(),
+                    )
                     ->filter()
                     ->values()
                     ->all(),
@@ -93,7 +97,7 @@ readonly class TvSeasonService
                 ->get();
 
             return $shows
-                ->map(fn ($show) => [
+                ->map(fn ($show): array => [
                     'year' => (int) mb_substr($show->month, 0, 4),
                     'month' => (int) mb_substr($show->month, 5, 2),
                     'shows' => (int) $show->count,

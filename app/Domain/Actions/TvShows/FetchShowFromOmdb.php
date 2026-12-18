@@ -52,7 +52,7 @@ readonly class FetchShowFromOmdb
 
         $mappings = config('tv-chart.genres.omdb');
         $genres = array_intersect(array_keys($mappings), $response['genres']);
-        $data->genres = array_merge($data->genres, array_map(fn (string $genre) => $mappings[$genre], $genres));
+        $data->genres = array_merge($data->genres, array_map(fn (string $genre): mixed => $mappings[$genre], $genres));
 
         return $next($data);
     }

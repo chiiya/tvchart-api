@@ -21,7 +21,7 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
         Telescope::night();
 
         Telescope::filter(
-            fn (IncomingEntry $entry) => $entry->type !== EntryType::VIEW && ! $this->isBootEvent($entry),
+            fn (IncomingEntry $entry): bool => $entry->type !== EntryType::VIEW && ! $this->isBootEvent($entry),
         );
     }
 

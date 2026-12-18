@@ -25,10 +25,10 @@ class TvSeasonsRelationManager extends RelationManager
                     ->date('Y-m-d'),
                 TextColumn::make('year')
                     ->label(__('Year'))
-                    ->getStateUsing(fn (TvSeason $record) => $record->getYear()),
+                    ->getStateUsing(fn (TvSeason $record): ?int => $record->getYear()),
                 TextColumn::make('month')
                     ->label(__('Month'))
-                    ->getStateUsing(fn (TvSeason $record) => $record->getMonthName()),
+                    ->getStateUsing(fn (TvSeason $record): ?string => $record->getMonthName()),
             ]);
     }
 }
