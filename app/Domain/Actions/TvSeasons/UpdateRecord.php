@@ -21,7 +21,6 @@ readonly class UpdateRecord
         $data->season->update(array_merge(
             $this->getBaseAttributes($data->tmdb),
             $this->getCustomAttributes($data->tmdb),
-            $data->trakt,
         ));
 
         return $next($data);

@@ -78,6 +78,7 @@ final class UpdateTraktMembersTest extends TestCase
         $this->assertSame(0, $exitCode);
         $this->assertNotNull($show->refresh()->trakt_synced_at);
         $this->assertSame(42, $show->trakt_members);
+        Sleep::assertSleptTimes(1);
     }
 
     public function test_aborts_on_unexpected_trakt_error(): void

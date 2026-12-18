@@ -14,9 +14,9 @@ final class PopularShowTest extends TestCase
     use RefreshDatabase;
     private PopularShow $heuristic;
 
-    public function test_whitelists_popular_show_without_trakt_data(): void
+    public function test_whitelists_popular_show(): void
     {
-        $show = $this->createShow(imdbVotes: 50_000, traktMembers: 0);
+        $show = $this->createShow(imdbVotes: 50_000, traktMembers: 50_000);
 
         $status = $this->heuristic->apply($show);
 
@@ -35,16 +35,23 @@ final class PopularShowTest extends TestCase
         $this->assertNull($this->heuristic->apply($show));
     }
 
+    public function test_ignores_show_without_trakt_traction(): void
+    {
+        $show = $this->createShow(imdbVotes: 50_000, traktMembers: 9_999);
+
+        $this->assertNull($this->heuristic->apply($show));
+    }
+
     public function test_ignores_foreign_language_show(): void
     {
-        $show = $this->createShow(imdbVotes: 50_000, traktMembers: 0, language: 'de');
+        $show = $this->createShow(imdbVotes: 50_000, traktMembers: 50_000, language: 'de');
 
         $this->assertNull($this->heuristic->apply($show));
     }
 
     public function test_ignores_show_without_whitelisted_network(): void
     {
-        $show = $this->createShow(imdbVotes: 50_000, traktMembers: 0, network: 'Some Local Channel');
+        $show = $this->createShow(imdbVotes: 50_000, traktMembers: 50_000, network: 'Some Local Channel');
 
         $this->assertNull($this->heuristic->apply($show));
     }

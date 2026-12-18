@@ -46,6 +46,9 @@ class UpdateTraktMembers extends Command
             ->get();
 
         foreach ($shows as $show) {
+            // Trakt allows 500 requests per 5 minutes per client ID + IP, shared with queued imports
+            Sleep::for(700)->milliseconds();
+
             try {
                 $members = $client->getMemberCount($show->imdb_id);
             } catch (RequestException $exception) {
@@ -74,9 +77,6 @@ class UpdateTraktMembers extends Command
                 'trakt_members' => $members,
                 'trakt_synced_at' => now(),
             ]);
-
-            // Stay below the Trakt rate limit of 1000 requests per 5 minutes
-            Sleep::for(400)->milliseconds();
         }
 
         $this->comment('All member counts have been updated.');
