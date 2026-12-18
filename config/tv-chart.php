@@ -155,8 +155,7 @@ return [
     ],
 
     'trakt' => [
-        // Trakt discontinued their free API tier. Enabling this again requires a paid key.
-        'enabled' => env('TRAKT_ENABLED', false),
+        'enabled' => env('TRAKT_ENABLED', true) && filled(env('TRAKT_API_TOKEN')),
         'key' => env('TRAKT_API_TOKEN'),
     ],
 

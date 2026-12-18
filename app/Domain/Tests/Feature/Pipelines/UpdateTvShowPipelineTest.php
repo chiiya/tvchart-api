@@ -19,12 +19,24 @@ final class UpdateTvShowPipelineTest extends TestCase
 
     public function test_does_not_call_trakt_when_disabled(): void
     {
+        config()->set('tv-chart.trakt.enabled', false);
         $this->fakeSources();
 
         UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1_399, show: new TvShow));
 
         Http::assertNotSent(fn ($request): bool => str_contains($request->url(), 'api.trakt.tv'));
         $this->assertSame('Game of Thrones', TvShow::query()->where('tmdb_id', '=', 1_399)->firstOrFail()->name);
+    }
+
+    public function test_persists_show_when_trakt_summary_lacks_optional_fields(): void
+    {
+        config()->set('tv-chart.trakt.enabled', true);
+        Http::fake(['api.trakt.tv/*' => Http::response(['collectors' => 500_000])]);
+        $this->fakeSources();
+
+        UpdateTvShowPipeline::run(new UpdateTvShowData(id: 1_399, show: new TvShow));
+
+        $this->assertSame(500_000, TvShow::query()->where('tmdb_id', '=', 1_399)->firstOrFail()->trakt_members);
     }
 
     public function test_persists_tmdb_data_when_trakt_is_unavailable(): void
