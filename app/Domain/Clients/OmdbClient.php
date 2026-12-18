@@ -16,11 +16,19 @@ readonly class OmdbClient
      */
     public function getShow(string $imdbId): array
     {
-        $response = Http::get('https://www.omdbapi.com?'.http_build_query([
-            'apikey' => config('tv-chart.omdb.key'),
-            'i' => $imdbId,
-            'plot' => 'short',
-        ]));
+        $key = (string) config('tv-chart.omdb.key');
+
+        try {
+            $response = Http::get('https://www.omdbapi.com?'.http_build_query([
+                'apikey' => $key,
+                'i' => $imdbId,
+                'plot' => 'short',
+            ]));
+        } catch (ConnectionException $exception) {
+            // cURL errors end with the full request URL, which would carry the API key into logs and Sentry.
+            throw new ConnectionException(str_replace($key, '***', $exception->getMessage()));
+        }
+
         $response->throw();
         $genres = $response->json('Genre');
 
