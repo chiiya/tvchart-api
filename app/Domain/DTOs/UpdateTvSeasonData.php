@@ -14,6 +14,5 @@ class UpdateTvSeasonData
         public TvShow $show,
         public TvSeason $season,
         public ?TvSeasonDetails $tmdb = null,
-        public array $trakt = [],
     ) {}
 }
