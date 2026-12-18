@@ -3,6 +3,7 @@
 namespace App\Application\Providers;
 
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
+use Illuminate\Mail\Markdown;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Telescope\TelescopeServiceProvider as LaravelTelescopeServiceProvider;
 
@@ -15,6 +16,9 @@ class ApplicationServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Mail templates print imported TMDB names inside Markdown links.
+        Markdown::withSecuredEncoding();
+
         if ($this->app->runningInConsole()) {
             $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
         }

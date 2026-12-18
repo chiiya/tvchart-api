@@ -54,6 +54,22 @@ final class SendReviewDigestTest extends TestCase
         $this->assertStringContainsString('Some Pending Show', $html);
     }
 
+    public function test_digest_does_not_render_markdown_from_show_names(): void
+    {
+        $shows = TvShow::factory()->pendingReview()->count(1)->create([
+            'name' => 'Evil](https://evil.example) [x',
+        ]);
+
+        $html = new WeeklyReviewDigest(1, 1, $shows)->render();
+
+        $this->assertStringNotContainsString('href="https://evil.example"', $html);
+        $this->assertStringContainsString('Evil](https://evil.example) [x', $html);
+        $this->assertStringContainsString(
+            'href="'.route('filament.admin.resources.tv-shows.view', $shows->first()).'"',
+            $html,
+        );
+    }
+
     public function test_skips_digest_without_recipients(): void
     {
         Mail::fake();

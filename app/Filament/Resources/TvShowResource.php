@@ -147,11 +147,16 @@ class TvShowResource extends Resource
                                 ->size(TextSize::Large)
                                 ->weight(FontWeight::Bold)
                                 ->color('primary')
-                                ->getStateUsing(
-                                    fn (TvShow $record): HtmlString => new HtmlString(
-                                        $record->name.($record->original_name !== '' && $record->original_name !== '0' && $record->original_name !== $record->name ? ' (<em>'.$record->original_name.'</em>)' : ''),
-                                    ),
-                                ),
+                                ->getStateUsing(function (TvShow $record): HtmlString {
+                                    // Names come from TMDB, which anyone can edit: escape before adding markup.
+                                    $name = e($record->name);
+
+                                    if (in_array($record->original_name, ['', '0', $record->name], true)) {
+                                        return new HtmlString($name);
+                                    }
+
+                                    return new HtmlString($name.' (<em>'.e($record->original_name).'</em>)');
+                                }),
                             TextEntry::make('status')
                                 ->label(__('Status'))
                                 ->badge()
