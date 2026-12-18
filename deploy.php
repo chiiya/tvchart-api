@@ -17,7 +17,7 @@ host('production')
     ->setDeployPath('/var/www/tvchart.chiiya.moe');
 
 task('php-fpm:reload', function (): void {
-    run('sudo systemctl reload php8.4-fpm');
+    run('sudo systemctl reload php8.5-fpm');
 });
 
 desc('Cache Filament components and Blade icons');
